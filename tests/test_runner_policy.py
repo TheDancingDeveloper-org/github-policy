@@ -201,6 +201,12 @@ def test_arc_scale_set_name_passes():
     assert code == 0, out
 
 
+def test_rust_unpriv_scale_set_passes():
+    code, out = audit({"ci.yml": HOSTED.replace("ubuntu-latest", "[rust-unpriv]")})
+    assert code == 0, out
+    assert "bare self-hosted selection" not in out
+
+
 def test_arc_name_with_other_labels_is_not_arc():
     code, out = audit({"ci.yml": HOSTED.replace("ubuntu-latest", "[ci-small, docker]")})
     assert code == 1

@@ -32,8 +32,10 @@ EXPR = "${{"
 
 # ARC runner scale sets are selected by their set name alone (`runs-on:
 # ci-small`). They are self-hosted, but GitHub does not give them the
-# `self-hosted` label, so the name itself is the allowed form.
-ARC_CLASSES = {"ci-small"}
+# `self-hosted` label, so the name itself is the allowed form. `rust-unpriv`
+# is the ci-rust-unpriv set's only label (cargo and frontend jobs with no
+# Docker); it is opt-in so plain `[self-hosted]` jobs keep getting DinD.
+ARC_CLASSES = {"ci-small", "rust-unpriv"}
 
 # Capability class labels (ci-standard/rules.yaml `runner_classes`). A
 # self-hosted selection should name one; bare `[self-hosted]` matches any
@@ -212,6 +214,8 @@ def main() -> int:
         print("Organization policy: every job must select a self-hosted runner "
               "explicitly, e.g.", file=sys.stderr)
         print("  runs-on: ci-small                    # lint, unit tests, gates",
+              file=sys.stderr)
+        print("  runs-on: [rust-unpriv]               # cargo/frontend, no Docker",
               file=sys.stderr)
         print("  runs-on: [self-hosted, rust-heavy]   # large cargo builds",
               file=sys.stderr)

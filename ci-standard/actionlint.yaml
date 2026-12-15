@@ -10,5 +10,6 @@ self-hosted-runner:
     - graft-dev
     - publish
     - rust-heavy
+    - rust-unpriv
     - tailnet
     - windows

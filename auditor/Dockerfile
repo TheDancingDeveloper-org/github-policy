@@ -2,7 +2,7 @@
 #   docker build -f auditor/Dockerfile -t ci-auditor .
 # Contents: the auditor source, ci-standard/ (rules and actionlint config at
 # this tag), PyYAML (hash-pinned) and actionlint (checksum-verified).
-FROM python:3.13-slim-bookworm@sha256:281d39ff02e3b389401586134ff9e6572954687822a58055ec07a60ded4e0b7f
+FROM python:3.15-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc
 
 ARG ACTIONLINT_VERSION=1.7.7
 ARG ACTIONLINT_SHA256=023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757

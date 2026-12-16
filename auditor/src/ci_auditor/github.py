@@ -276,11 +276,24 @@ def run_actionlint(snap: Snapshot, binary: str | None, config: Path | None = Non
     snap.actionlint = [line.strip()[:300] for line in proc.stdout.splitlines() if line.strip()]
 
 
+def org_default_files(gh: GitHub, org: str) -> list[str] | None:
+    """Blob paths in the org's `.github` repo (community-health defaults); None if unreadable."""
+    meta = gh.get(f"/repos/{org}/.github", "repo", optional=True)
+    if not isinstance(meta, dict):
+        return None
+    branch = str(meta.get("default_branch") or "main")
+    tree = gh.get(f"/repos/{org}/.github/git/trees/{branch}?recursive=1", "tree", optional=True)
+    if not isinstance(tree, dict):
+        return None
+    return [str(e["path"]) for e in tree.get("tree", []) if isinstance(e, dict) and e.get("type") == "blob"]
+
+
 def collect(
     gh: GitHub,
     ref: RepoRef,
     org_visibility: dict[str, bool],
     *,
+    org_defaults: list[str] | None = None,
     run_days: int = 7,
     max_runs: int = 20,
     actionlint: str | None = None,
@@ -292,6 +305,7 @@ def collect(
         private=ref.private,
         default_branch=ref.default_branch,
         org_visibility=org_visibility,
+        org_defaults=org_defaults,
     )
     steps: list[Callable[[], None]] = [
         lambda: _workflows(gh, ref, snap),

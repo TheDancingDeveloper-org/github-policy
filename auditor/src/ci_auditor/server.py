@@ -23,7 +23,16 @@ from pathlib import Path
 
 from . import render
 from .evaluate import evaluate
-from .github import GitHub, RepoRef, collect, fetch_text, list_repos, main_status, token_from_env
+from .github import (
+    GitHub,
+    RepoRef,
+    collect,
+    fetch_text,
+    list_repos,
+    main_status,
+    org_default_files,
+    token_from_env,
+)
 from .model import Exemption, Result, Snapshot
 from .standard import Standard, StandardError, default_standard_dir, load, parse_exemptions
 
@@ -108,6 +117,7 @@ class Auditor:
                 if (self.include_archived or not r.archived) and r.repo not in self.skip
             ]
             visibility = {r.repo: r.private for r in repos}
+            defaults = org_default_files(self.gh, self.org)
             snapshots, results = [], []
             today = date.today()
             for ref in repos:
@@ -115,6 +125,7 @@ class Auditor:
                     self.gh,
                     ref,
                     visibility,
+                    org_defaults=defaults,
                     run_days=self.run_days,
                     max_runs=self.max_runs,
                     actionlint=self.actionlint,

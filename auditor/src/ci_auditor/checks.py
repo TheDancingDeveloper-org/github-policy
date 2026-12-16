@@ -591,6 +591,102 @@ def codeql_release_only(snap: Snapshot, std: Standard, rule: str) -> Outcome:
     return _done(snap, rule, found, applicable=bool(codeql) or bool(snap.required_contexts))
 
 
+# --- hygiene -----------------------------------------------------------------------------------------------
+
+HYGIENE_DIRS = ("", ".github/", "docs/")
+
+
+def _has(paths: Sequence[str], *names: str, dirs: Sequence[str] = HYGIENE_DIRS) -> bool:
+    wanted = {f"{d}{n}".lower() for d in dirs for n in names}
+    return any(p.lower() in wanted for p in paths)
+
+
+def _has_prefix(paths: Sequence[str], *prefixes: str) -> bool:
+    return any(p.lower().startswith(pre) for p in paths for pre in prefixes)
+
+
+def hygiene_readme(snap: Snapshot, std: Standard, rule: str) -> Outcome:
+    if snap.private:
+        return Outcome("na", note="private repository")
+    if snap.tree is None:
+        return Outcome("unknown", note="tree not collected")
+    found = []
+    if not _has(snap.tree, "README.md", "README", "README.rst", "README.txt", dirs=("", ".github/", "docs/")):
+        found.append(("no README", None, None))
+    return _done(snap, rule, found)
+
+
+def _community_file(snap: Snapshot, rule: str, label: str, *names: str) -> Outcome:
+    if snap.private:
+        return Outcome("na", note="private repository")
+    if snap.tree is None:
+        return Outcome("unknown", note="tree not collected")
+    if _has(snap.tree, *names):
+        return _done(snap, rule, [])
+    if snap.org_defaults is None:
+        return Outcome("unknown", note="org .github defaults not readable")
+    if _has(snap.org_defaults, *names, dirs=("", ".github/", "docs/")):
+        return _done(snap, rule, [])
+    return _done(snap, rule, [(f"no {label}: not in the repo and not an org default", None, None)])
+
+
+def hygiene_contributing(snap: Snapshot, std: Standard, rule: str) -> Outcome:
+    return _community_file(snap, rule, "CONTRIBUTING.md", "CONTRIBUTING.md", "CONTRIBUTING")
+
+
+def hygiene_security(snap: Snapshot, std: Standard, rule: str) -> Outcome:
+    return _community_file(snap, rule, "SECURITY.md", "SECURITY.md", "SECURITY")
+
+
+def hygiene_templates(snap: Snapshot, std: Standard, rule: str) -> Outcome:
+    if snap.private:
+        return Outcome("na", note="private repository")
+    if snap.tree is None:
+        return Outcome("unknown", note="tree not collected")
+    sources: list[Sequence[str]] = [snap.tree]
+    if snap.org_defaults is not None:
+        sources.append(snap.org_defaults)
+    found = []
+    if not any(
+        _has_prefix(t, ".github/issue_template/", "issue_template/", "docs/issue_template/")
+        or _has(t, "ISSUE_TEMPLATE.md")
+        for t in sources
+    ):
+        if snap.org_defaults is None:
+            return Outcome("unknown", note="org .github defaults not readable")
+        found.append(("no issue template: not in the repo and not an org default", None, None))
+    if not any(
+        _has(t, "pull_request_template.md") or _has_prefix(t, ".github/pull_request_template/")
+        for t in sources
+    ):
+        if snap.org_defaults is None:
+            return Outcome("unknown", note="org .github defaults not readable")
+        found.append(("no pull request template: not in the repo and not an org default", None, None))
+    return _done(snap, rule, found)
+
+
+DEPENDENCY_CONFIGS = (".github/dependabot.yml", ".github/dependabot.yaml")
+RENOVATE_CONFIGS = (
+    "renovate.json",
+    "renovate.json5",
+    ".renovaterc",
+    ".renovaterc.json",
+    ".renovaterc.json5",
+    ".github/renovate.json",
+    ".github/renovate.json5",
+)
+
+
+def hygiene_dependency_updates(snap: Snapshot, std: Standard, rule: str) -> Outcome:
+    if snap.private:
+        return Outcome("na", note="private repository")
+    if snap.tree is None:
+        return Outcome("unknown", note="tree not collected")
+    if _has(snap.tree, *DEPENDENCY_CONFIGS, *RENOVATE_CONFIGS, dirs=("",)):
+        return _done(snap, rule, [])
+    return _done(snap, rule, [("no Dependabot or Renovate configuration", None, None)])
+
+
 Check = Callable[[Snapshot, Standard, str], Outcome]
 CHECKS: dict[str, Check] = {
     fn.__name__: fn
@@ -619,5 +715,10 @@ CHECKS: dict[str, Check] = {
         runtime_dry_run_green,
         deps_no_private_fetch,
         codeql_release_only,
+        hygiene_readme,
+        hygiene_contributing,
+        hygiene_security,
+        hygiene_templates,
+        hygiene_dependency_updates,
     )
 }

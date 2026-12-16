@@ -491,3 +491,75 @@ rules:
       Change the CodeQL workflow's `on:` to `push: tags: ['v*']` plus
       `workflow_dispatch`.
     enforce: block
+
+  # --- Repository hygiene (public repos) ------------------------------------
+
+  - id: CI-25
+    area: hygiene
+    title: public repo has a README
+    statement: >-
+      Every public repository has a README at the root (or .github/ or docs/).
+    severity: low
+    kind: static
+    check: hygiene_readme
+    machine: >-
+      The default-branch tree is searched for README(.md/.rst/.txt) in the root, `.github/` and `docs/`. Private repositories are `na`.
+    fix: >-
+      Add a README that says what the repository is and how to build it.
+    enforce: report
+
+  - id: CI-26
+    area: hygiene
+    title: public repo has contributing guidance
+    statement: >-
+      Every public repository has a CONTRIBUTING.md, either its own or inherited from the organization `.github` repository.
+    severity: low
+    kind: static
+    check: hygiene_contributing
+    machine: >-
+      CONTRIBUTING(.md) in the repo root, `.github/` or `docs/`, else in the same places in TheDancingDeveloper-org/.github. Private repositories are `na`.
+    fix: >-
+      Add CONTRIBUTING.md, or populate the org default in TheDancingDeveloper-org/.github (WI-5652).
+    enforce: report
+
+  - id: CI-27
+    area: hygiene
+    title: public repo has a security policy
+    statement: >-
+      Every public repository has a SECURITY.md, either its own or inherited from the organization `.github` repository.
+    severity: medium
+    kind: static
+    check: hygiene_security
+    machine: >-
+      SECURITY(.md) in the repo root, `.github/` or `docs/`, else in the same places in TheDancingDeveloper-org/.github. Private repositories are `na`.
+    fix: >-
+      Add SECURITY.md, or populate the org default in TheDancingDeveloper-org/.github (WI-5652).
+    enforce: report
+
+  - id: CI-28
+    area: hygiene
+    title: public repo has issue and PR templates
+    statement: >-
+      Every public repository has an issue template and a pull request template, its own or the organization defaults.
+    severity: low
+    kind: static
+    check: hygiene_templates
+    machine: >-
+      `.github/ISSUE_TEMPLATE/` (or ISSUE_TEMPLATE.md) and pull_request_template.md in the repo, else in TheDancingDeveloper-org/.github. Private repositories are `na`.
+    fix: >-
+      Add the templates, or populate the org defaults in TheDancingDeveloper-org/.github (WI-5652).
+    enforce: report
+
+  - id: CI-29
+    area: deps
+    title: public repo has dependency updates configured
+    statement: >-
+      Every public repository has Dependabot (`.github/dependabot.yml`) or Renovate configured so dependencies are updated automatically.
+    severity: medium
+    kind: static
+    check: hygiene_dependency_updates
+    machine: >-
+      `.github/dependabot.y(a)ml` or a Renovate config file (renovate.json, .renovaterc, .github/renovate.json, ...) in the default-branch tree. Private repositories are `na`.
+    fix: >-
+      Add `.github/dependabot.yml` covering each ecosystem and github-actions (WI-5653).
+    enforce: report

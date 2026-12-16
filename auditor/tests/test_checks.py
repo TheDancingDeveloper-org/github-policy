@@ -441,3 +441,75 @@ def test_reusable_runs_on_input_default(std: Standard) -> None:
     assert run(std, "CI-05", snap(("rust-ci.yml", wf)))[0] == "pass"
     bare = wf.replace('["self-hosted", "rust-heavy"]', '["self-hosted"]')
     assert run(std, "CI-05", snap(("rust-ci.yml", bare)))[0] == "fail"
+
+
+# --- hygiene (CI-25..CI-29) --------------------------------------------------------------------------------
+
+FULL = [
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    ".github/ISSUE_TEMPLATE/bug.md",
+    ".github/pull_request_template.md",
+    ".github/dependabot.yml",
+]
+HYGIENE = ["CI-25", "CI-26", "CI-27", "CI-28", "CI-29"]
+
+
+def test_hygiene_full_public_repo_passes(std: Standard) -> None:
+    for rule in HYGIENE:
+        assert run(std, rule, snap(private=False, tree=FULL, org_defaults=[]))[0] == "pass", rule
+
+
+def test_hygiene_private_repo_is_na(std: Standard) -> None:
+    for rule in HYGIENE:
+        assert run(std, rule, snap(private=True, tree=[], org_defaults=[]))[0] == "na", rule
+
+
+def test_hygiene_empty_public_repo_fails_everything(std: Standard) -> None:
+    for rule in HYGIENE:
+        assert run(std, rule, snap(private=False, tree=["src/main.rs"], org_defaults=[]))[0] == "fail", rule
+
+
+def test_hygiene_uncollected_tree_is_unknown(std: Standard) -> None:
+    for rule in HYGIENE:
+        assert run(std, rule, snap(private=False, tree=None, org_defaults=[]))[0] == "unknown", rule
+
+
+def test_readme_variants(std: Standard) -> None:
+    for name in ("README.md", "readme.rst", "docs/README.md", ".github/README.md"):
+        assert run(std, "CI-25", snap(private=False, tree=[name]))[0] == "pass", name
+    assert run(std, "CI-25", snap(private=False, tree=["docs/guide/README.md"]))[0] == "fail"
+
+
+def test_contributing_and_security_fall_back_to_org_defaults(std: Standard) -> None:
+    defaults = ["CONTRIBUTING.md", "SECURITY.md"]
+    tree = ["README.md"]
+    assert run(std, "CI-26", snap(private=False, tree=tree, org_defaults=defaults))[0] == "pass"
+    assert run(std, "CI-27", snap(private=False, tree=tree, org_defaults=defaults))[0] == "pass"
+    status, msgs = run(std, "CI-27", snap(private=False, tree=tree, org_defaults=["README.md"]))
+    assert status == "fail" and "SECURITY.md" in msgs[0]
+    # Org defaults unreadable: unknown, not a false failure.
+    assert run(std, "CI-26", snap(private=False, tree=tree, org_defaults=None))[0] == "unknown"
+    # A local file passes even when org defaults are unreadable.
+    assert run(std, "CI-26", snap(private=False, tree=["CONTRIBUTING.md"], org_defaults=None))[0] == "pass"
+
+
+def test_templates_need_both_issue_and_pr(std: Standard) -> None:
+    only_issue = [".github/ISSUE_TEMPLATE/bug.yml"]
+    status, msgs = run(std, "CI-28", snap(private=False, tree=only_issue, org_defaults=[]))
+    assert status == "fail" and len(msgs) == 1 and "pull request" in msgs[0]
+    # Issue template local, PR template from the org defaults.
+    org = [".github/pull_request_template.md"]
+    assert run(std, "CI-28", snap(private=False, tree=only_issue, org_defaults=org))[0] == "pass"
+
+
+def test_dependency_updates_dependabot_or_renovate(std: Standard) -> None:
+    for name in (
+        ".github/dependabot.yml",
+        ".github/dependabot.yaml",
+        "renovate.json",
+        ".github/renovate.json5",
+    ):
+        assert run(std, "CI-29", snap(private=False, tree=[name]))[0] == "pass", name
+    assert run(std, "CI-29", snap(private=False, tree=["docs/dependabot.yml"]))[0] == "fail"

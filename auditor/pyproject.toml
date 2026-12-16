@@ -9,10 +9,10 @@ dependencies = ["PyYAML==6.0.3"]
 ci-auditor = "ci_auditor.__main__:main"
 
 [dependency-groups]
-dev = ["pytest==8.4.2", "mypy==1.18.2", "ruff==0.14.0", "types-PyYAML==6.0.12.20250915"]
+dev = ["pytest==9.2.0", "mypy==2.4.1", "ruff==0.17.7", "types-PyYAML==6.0.12.20250915"]
 
 [build-system]
-requires = ["hatchling==1.27.0"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]

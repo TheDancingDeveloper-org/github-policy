@@ -66,19 +66,19 @@ jobs:
       ACTIONLINT_SHA256: 023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757
     steps:
       - name: Check out the calling repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Check out the policy at the pinned ref
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: TheDancingDeveloper-org/github-policy
           ref: ${{ inputs.ref }}
           path: .ci-policy
 
       - name: Check out live exemptions (main)
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: TheDancingDeveloper-org/github-policy
           ref: main

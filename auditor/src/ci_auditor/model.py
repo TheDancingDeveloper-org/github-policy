@@ -126,4 +126,5 @@ class Snapshot:
     runtime_runs: list[RuntimeRun] | None = None
     actionlint: list[str] | None = None
     org_visibility: dict[str, bool] | None = None  # repo name -> private
+    org_defaults: list[str] | None = None  # blob paths in the org `.github` repo
     gaps: list[str] = field(default_factory=list)

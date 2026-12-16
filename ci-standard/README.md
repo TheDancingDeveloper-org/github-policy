@@ -19,7 +19,7 @@ Operator decisions (2026-11-02):
 
 | Path | What |
 |---|---|
-| `rules.yaml` | The rules: `CI-01`…`CI-24`, each with a statement, severity, kind, machine check and fix. It also holds the runner classes and the allowed required contexts. |
+| `rules.yaml` | The rules: `CI-01`…`CI-29`, each with a statement, severity, kind, machine check and fix. It also holds the runner classes and the allowed required contexts. |
 | `exemptions.yaml` | The exemptions in force (schema `exemptions.schema.json`). The auditor and the gate read it from `main`. |
 | `actionlint.yaml` | The class labels, so actionlint accepts them. |
 | `../auditor/` | `ci-auditor`, the one checker (Python, typed, tested). `lint` is the in-repo gate; `serve` is the org-wide exporter. |
@@ -62,6 +62,11 @@ reusable workflow cannot see its own ref. CI-15 flags a mismatch.
 | CI-22 | release | Nightly dry-run green; never 3 red in a row | medium | runtime | report |
 | CI-23 | deps | No private source fetched at CI time; no secret build-args | high | static | block |
 | CI-24 | deps | CodeQL on releases only, never required | medium | static | block |
+| CI-25 | hygiene | Public repo has a README | low | static | report |
+| CI-26 | hygiene | Public repo has CONTRIBUTING.md (own or org default) | low | static | report |
+| CI-27 | hygiene | Public repo has SECURITY.md (own or org default) | medium | static | report |
+| CI-28 | hygiene | Public repo has issue and PR templates (own or org default) | low | static | report |
+| CI-29 | deps | Public repo has Dependabot or Renovate configured | medium | static | report |
 
 **Gate** is what `policy.yml` does with a finding once the repo sets
 `enforce: true`:

@@ -51,10 +51,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out the calling repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Check out the policy
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: TheDancingDeveloper-org/github-policy
           ref: main

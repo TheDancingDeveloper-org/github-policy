@@ -39,6 +39,9 @@ runner_classes:
   rust-unpriv:
     forms: [[rust-unpriv]]
     use: cargo build, clippy, tests and frontend builds that need no Docker, tailnet or root (ARC ci-rust-unpriv).
+  kvm:
+    forms: [[android-emulator], [kvm]]
+    use: Android emulator and other /dev/kvm jobs, one at a time, no Docker (ARC ci-kvm).
   rust-heavy:
     forms: [[self-hosted, rust-heavy]]
     use: cargo build, clippy and nextest on large workspaces.

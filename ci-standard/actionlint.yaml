@@ -4,10 +4,12 @@
 # -config-file. auditor/tests keep it in sync with rules.yaml.
 self-hosted-runner:
   labels:
+    - android-emulator
     - bigmem
     - ci-small
     - docker
     - graft-dev
+    - kvm
     - publish
     - rust-heavy
     - rust-unpriv

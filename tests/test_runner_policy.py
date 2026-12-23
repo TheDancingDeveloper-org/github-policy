@@ -207,6 +207,12 @@ def test_rust_unpriv_scale_set_passes():
     assert "bare self-hosted selection" not in out
 
 
+def test_kvm_scale_set_labels_pass():
+    for label in ("[android-emulator]", "[kvm]"):
+        code, out = audit({"ci.yml": HOSTED.replace("ubuntu-latest", label)})
+        assert code == 0, out
+
+
 def test_arc_name_with_other_labels_is_not_arc():
     code, out = audit({"ci.yml": HOSTED.replace("ubuntu-latest", "[ci-small, docker]")})
     assert code == 1

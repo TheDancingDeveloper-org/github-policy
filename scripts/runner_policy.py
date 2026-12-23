@@ -35,7 +35,9 @@ EXPR = "${{"
 # `self-hosted` label, so the name itself is the allowed form. `rust-unpriv`
 # is the ci-rust-unpriv set's only label (cargo and frontend jobs with no
 # Docker); it is opt-in so plain `[self-hosted]` jobs keep getting DinD.
-ARC_CLASSES = {"ci-small", "rust-unpriv"}
+# `android-emulator` and `kvm` are the labels of the ci-kvm set (one runner with
+# /dev/kvm, no Docker), opt-in for the same reason.
+ARC_CLASSES = {"ci-small", "rust-unpriv", "android-emulator", "kvm"}
 
 # Capability class labels (ci-standard/rules.yaml `runner_classes`). A
 # self-hosted selection should name one; bare `[self-hosted]` matches any

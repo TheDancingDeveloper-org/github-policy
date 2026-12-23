@@ -82,6 +82,7 @@ protection or past runs. They show in the dashboard and alerts instead.
 |---|---|---|
 | `ci-small` | `ci-small` (ARC scale set, WI-3080) | policy, fmt, lint, type-check, unit tests, gate jobs. No Docker. |
 | `rust-unpriv` | `[rust-unpriv]` (ARC scale set ci-rust-unpriv, WI-5114) | cargo build, clippy, tests and frontend builds. No Docker, tailnet or root. |
+| `kvm` | `[android-emulator]` or `[kvm]` (ARC scale set ci-kvm) | Android emulator and other /dev/kvm jobs, one at a time. No Docker. |
 | `rust-heavy` | `[self-hosted, rust-heavy]` | large cargo builds, clippy, nextest |
 | `docker` | `[self-hosted, docker]` | compose e2e, smoke tests, image builds without push |
 | `bigmem` | `[self-hosted, bigmem]` | CodeQL on tags, parity recordings |

@@ -48,6 +48,15 @@
       "workflow": "release-dry-run.yml",
       "reason": "Reusable workflow whose `runs-on` comes from a `runs-on` input (default a ci-standard runner class). This legacy line-based checker reads the input's key as a runner selection; ci-auditor rule CI-05 resolves the default instead.",
       "expires_on": "2027-04-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "macos-dmg.yml",
+      "jobs": [
+        "dmg"
+      ],
+      "reason": "macOS binaries need a Mac to build and the estate has none. Public repository, pinned macos-15 (ci-standard `hosted` class), release tags and manual dispatch only, no secrets.",
+      "expires_on": "2027-06-30"
     }
   ]
 }

@@ -28,6 +28,7 @@ Operator decisions (2026-11-02):
 | `../.github/workflows/image.yml` | The reusable image build: BuildKit with a registry cache written from main only, and push by digest. |
 | `../.github/workflows/release-dry-run.yml` | The reusable release preflight. It goes with the repo's own build, called with `publish: false`. |
 | `../templates/` | Caller shapes: `ci-gate.yml` (the standard CI workflow), `policy-stub.yml` and `release-dry-run-stub.yml`. |
+| `release-standard.md` | The [release standard](release-standard.md): the written `REL-*` rules for tags, channels, promotion, changelog fragments, notes, signing and the dry run, with the recorded exceptions and the rustnzb / rustTorrent survey. |
 
 Every reusable workflow is versioned by tag (`v1.0.0`, …). Callers pin a tag or
 a SHA, never `@main` (CI-15), and Dependabot (`github-actions` ecosystem) bumps

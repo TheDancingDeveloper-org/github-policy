@@ -9,6 +9,10 @@ the `ci-auditor` that audits every repository and feeds Grafana. New
 repositories call `policy.yml`; the `runner-policy` gate below is the legacy
 path, kept until its callers move.
 
+**Release standard (WI-6651):** how a repository cuts a release is in
+[`ci-standard/release-standard.md`](ci-standard/release-standard.md), with
+rustnzb as the reference.
+
 - GitHub Actions jobs use approved self-hosted runner labels by default.
 - Public-hosted runners require an owner-approved, time-bounded exception in
   `runner-exceptions.json`.

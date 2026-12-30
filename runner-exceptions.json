@@ -57,6 +57,165 @@
       ],
       "reason": "macOS binaries need a Mac to build and the estate has none. Public repository, pinned macos-15 (ci-standard `hosted` class), release tags and manual dispatch only, no secrets.",
       "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "github-policy",
+      "workflow": "runner-policy-hosted.yml",
+      "jobs": [
+        "runner-policy"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "ci.yml",
+      "jobs": [
+        "changes",
+        "scripts",
+        "rust",
+        "webui",
+        "gui-e2e",
+        "website"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "policy.yml",
+      "jobs": [
+        "policy"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "fluent-screenshots.yml",
+      "jobs": [
+        "screenshots-xvfb"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "mse-interop.yml",
+      "jobs": [
+        "interop"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "utp-interop.yml",
+      "jobs": [
+        "interop"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "codeql.yml",
+      "jobs": [
+        "analyze"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "website.yml",
+      "jobs": [
+        "check"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "compat-nightly.yml",
+      "jobs": [
+        "qbit-diff",
+        "sonarr-e2e"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "live-iso-e2e.yml",
+      "jobs": [
+        "live-iso"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustTorrent",
+      "workflow": "release-dry-run.yml",
+      "jobs": [
+        "build-windows-fluent",
+        "dry-run",
+        "build-msi",
+        "sign-msi",
+        "report-failure"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "ci.yml",
+      "jobs": [
+        "changes",
+        "rust",
+        "frontend"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "dependency-review.yml",
+      "jobs": [
+        "dependency-review"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "policy.yml",
+      "jobs": [
+        "policy"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "codeql.yml",
+      "jobs": [
+        "analyze"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "repo": "rustnzb",
+      "workflow": "quality-schedule.yml",
+      "jobs": [
+        "coverage",
+        "fuzz",
+        "mutation",
+        "crate-drift"
+      ],
+      "reason": "WI-6793: approved public CI migration for rustTorrent and rustnzb. Use standard GitHub-hosted VMs for these checks and reassess before expiry.",
+      "expires_on": "2027-06-30"
     }
   ]
 }

@@ -20,11 +20,11 @@ jobs:
             TheDancingDeveloper-org/rustTorrent|TheDancingDeveloper-org/rustnzb) ;;
             *) exit 1 ;;
           esac
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           path: caller
           persist-credentials: false
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: TheDancingDeveloper-org/github-policy
           ref: main
